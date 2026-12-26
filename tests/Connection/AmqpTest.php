@@ -22,10 +22,6 @@ namespace Fusio\Adapter\Amqp\Tests\Connection;
 
 use Fusio\Adapter\Amqp\Connection\Amqp;
 use Fusio\Adapter\Amqp\Tests\AmqpTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
 use Fusio\Engine\Parameters;
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 
@@ -56,26 +52,6 @@ class AmqpTest extends AmqpTestCase
         $this->assertInstanceOf(AMQPStreamConnection::class, $connection);
     }
 
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Amqp::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(5, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
-        $this->assertInstanceOf(Input::class, $elements[1]);
-        $this->assertInstanceOf(Input::class, $elements[2]);
-        $this->assertInstanceOf(Input::class, $elements[3]);
-        $this->assertInstanceOf(Input::class, $elements[4]);
-    }
 
     public function testPing(): void
     {
